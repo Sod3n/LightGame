@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Первый бот (Jar) — Dirt &amp; Dust Ground Slam Review</title>
+<style>
+  :root {
+    --bg: #0e1211;
+    --panel: #161c1a;
+    --border: #2a3531;
+    --text: #e6ece9;
+    --muted: #93a39c;
+    --accent: #d8c89e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 26px 24px 60px;
+    background: radial-gradient(circle at 20% 0%, #1d241f 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    max-width: 1420px;
+    margin: 0 auto 22px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+  .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .grid {
+    max-width: 1420px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--panel) 0%, #131816 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+  }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .title-wrap { display: flex; gap: 10px; align-items: flex-start; }
+  .badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(216, 200, 158, 0.12);
+    border: 1px solid rgba(216, 200, 158, 0.35);
+    padding: 3px 7px;
+    border-radius: 6px;
+    margin-top: 2px;
+  }
+  .card h2 { margin: 0; font-size: 16.5px; font-weight: 650; }
+  .state-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .preview {
+    background: #080b0a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+  .preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .desc { font-size: 13px; color: #c8d4cf; margin: 0; }
+  #lb {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+    cursor: zoom-out;
+  }
+  #lb.open { display: flex; }
+  #lb img { max-width: 92vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); }
+  #lb p { color: #e2ece8; margin: 0; font-size: 15px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Первый бот (Jar) — Refactored Dirt &amp; Dust Ground Slam</h1>
+    <p class="sub">Captured live in <code>JarRoom.unity</code> Play Mode (real curved tile prefabs, URP 2D + Bloom, 640×360 @ 20 fps) · Click any GIF to zoom</p>
+  </header>
+
+  <main class="grid">
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">09</span><div><h2>Full 3-HP Kill (Far Knockback + Chase)</h2><div class="state-tag">Live JarRoom · Blast ~7.5u → Chase → Kill</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/09_kill_3hp.gif" alt="Killing Jar 3-HP Sequence" /></div>
+      <p class="desc">Each sword slash blasts Jar ~7.5u across the mossy floor with trailing skid dust, creating natural chase beats between hits — and the fatal 3rd hit launches Jar through its knockback skid before bursting into the death explosion.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">09b</span><div><h2>Wall-Slam One-Shot Kill</h2><div class="state-tag">Full 3 HP → 1 Slash → Wall Splat Kill</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/09b_wall_slam_oneshot.gif" alt="Wall-Slam One-Shot Kill" /></div>
+      <p class="desc">Blasting Jar into a solid wall at high speed triggers a wall-normal dust &amp; rock explosion and instantly one-shots it from full 3 HP.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">09c</span><div><h2>Spike One-Shot Kill</h2><div class="state-tag">Full 3 HP → 1 Slash → Spike Impale Kill</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/09c_spike_oneshot.gif" alt="Spike One-Shot Kill" /></div>
+      <p class="desc">Blasting Jar into real spikes (<code>DamageTrigger</code>) impales and instantly one-shots it from full 3 HP.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">07</span><div><h2>Player Receiving Hit from Jar</h2><div class="state-tag">Live JarRoom · Shockwave → PlayerHit</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/07_player_receives_hit.gif" alt="Player Receives Hit from Jar" /></div>
+      <p class="desc">Jar's shockwave erupts directly beneath the player's feet, triggers a crisp solid-white damage flash + brief i-frame flicker &amp; hitstop rattle, then launches them high (~3.2u) into a heavy drop and ground-synced landing crouch.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">08</span><div><h2>Player Dealing Damage to Jar</h2><div class="state-tag">Live JarRoom · High-Velocity Knockback</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/08_player_deals_damage.gif" alt="Player Deals Damage to Jar" /></div>
+      <p class="desc">Single ground sword slash slicing cleanly on top of Jar, flashing white and blasting Jar ~7.5u across the room with trailing skid dust.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">03</span><div><h2>Ground Slam → Twin Dirt &amp; Dust Waves</h2><div class="state-tag">Windup (0.68s) → Slam (0.28s) → Recover (0.78s) · 1×</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/03_windup_slam_recover.gif" alt="Jar Ground Slam 1x" /></div>
+      <p class="desc">Upright crouch &amp; heave windup (zero pre-slam dust), weighty ground slam burst, short delay, then twin underground seismic tremors launching ground-up dust &amp; dark dirt eruptions strictly behind the mossy floor tiles.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">03b</span><div><h2>Ground Slam (0.5× Slow-Mo)</h2><div class="state-tag">10 fps frame inspection</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/03b_windup_slam_slowmo.gif" alt="Jar Ground Slam 0.5x" /></div>
+      <p class="desc">Slowed 2× to inspect the upright jump anticipation, weighty ground impact puff, post-slam wave delay, and behind-ground dust &amp; dirt eruptions.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">03c</span><div><h2>Obstacle Stop Test</h2><div class="state-tag">Solid Ground obstacle 3.6u left of Jar</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/03c_obstacle_stop.gif" alt="Jar Obstacle Stop" /></div>
+      <p class="desc">Left shockwave hits the stone pillar, bursts with an <code>mm3</code>+<code>mm10</code> dust/dirt impact cloud, and stops cleanly while the right wave continues along the terrain.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">01</span><div><h2>Idle</h2><div class="state-tag">State.Idle · 17 frames @ 12 fps</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/01_idle.gif" alt="Jar Idle" /></div>
+      <p class="desc">Planted on the real curved tile collider with no floating head glow VFX.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">02</span><div><h2>Approach (Walk)</h2><div class="state-tag">State.Approach · 19 frames @ 18 fps</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/02_approach.gif" alt="Jar Approach" /></div>
+      <p class="desc">Steps naturally down and across the real curved mossy tile colliders.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">04</span><div><h2>Hurt</h2><div class="state-tag">State.Hurt · 11 frames · 0.40s knockback</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/04_hurt.gif" alt="Jar Hurt" /></div>
+      <p class="desc">Interrupted by slash during Idle, Approach, or Windup.</p>
+    </article>
+
+    <article class="card">
+      <div class="head"><div class="title-wrap"><span class="badge">06</span><div><h2>Death</h2><div class="state-tag">State.Dead · DeathBody + DeathGlow</div></div></div></div>
+      <div class="preview" onclick="openLb(this)"><img src="jar-moves/06_death.gif" alt="Jar Death" /></div>
+      <p class="desc">Hand-drawn ink burst + glow with smoothly fading <code>Light2D</code> (built-in slash streak removed).</p>
+    </article>
+  </main>
+
+  <div id="lb" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="" />
+    <p id="lbTxt"></p>
+  </div>
+<script>
+  function openLb(el) {
+    const card = el.closest('.card');
+    document.getElementById('lbImg').src = el.querySelector('img').src;
+    document.getElementById('lbTxt').textContent = card.querySelector('h2').textContent;
+    document.getElementById('lb').classList.add('open');
+  }
+</script>
+</body>
+</html>
